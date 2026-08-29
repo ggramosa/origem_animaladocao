@@ -31,7 +31,7 @@ interface CatProfile {
 }
 
 /** Contato geral da ONG (o contato de cada gato vem do cadastro). */
-const ONG_WHATSAPP = "5561999990000";
+const ONG_WHATSAPP = "5561995061876";
 
 /** Chave Pix da ONG, do tipo telefone.
  *  PIX_CHAVE é o formato que os bancos esperam (E.164, sem espaços);
