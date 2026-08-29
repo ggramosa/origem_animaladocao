@@ -1,0 +1,6 @@
+/* Origem Animal — tipografia
+ * Montserrat é a fonte do logotipo da ONG: usá-la nos títulos e nos botões
+ * mantém o site coerente com o material que a organização já publica.
+ * Inter fica no texto corrido, onde ela lê melhor em blocos longos.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
