@@ -1216,7 +1216,7 @@ function Footer({ setPage }: { setPage: (p: Page) => void }) {
                 <MessageCircle className="w-3.5 h-3.5" /> WhatsApp da ONG
               </a>
             </li>
-            <li>contato@origemanimal.org</li>
+            <li>origemprotecao@outlook.com</li>
             <li>Brasília · Distrito Federal</li>
           </ul>
         </div>
