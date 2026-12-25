@@ -1,0 +1,31 @@
+name: prints
+# sobe o site com os gatos de exemplo e tira os prints do README. Roda só quando é chamado pela aba Actions.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  prints:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx -y playwright@1.56.1 install --with-deps chromium
+      - run: |
+          echo "JWT_SECRET=$(openssl rand -hex 48)" > backend/.env
+          npm run seed
+          npm run dev:all &
+          sleep 8
+          mkdir -p docs
+          foto() { npx -y playwright@1.56.1 screenshot --viewport-size=$1 --wait-for-timeout=6000 http://localhost:5173$2 docs/$3.png; }
+          foto 1280,800 / inicio
+          foto 1280,900 /gatos gatos
+          foto 390,844 /gatos/1 celular
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "Atualiza os prints do README"
+          git push

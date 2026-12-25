@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+backend/database/*.db*
+backend/database/exports/
+.DS_Store
