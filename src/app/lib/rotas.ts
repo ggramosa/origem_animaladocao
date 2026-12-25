@@ -17,6 +17,8 @@ export type Rota =
   | { page: "login" }
   | { page: "admin" };
 
+export type Page = Rota["page"];
+
 /** "Amêndoa" -> "amendoa" (sem acento, sem espaço). */
 export function slug(nome: string): string {
   return nome
