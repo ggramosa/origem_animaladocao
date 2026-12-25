@@ -19,6 +19,31 @@ const { hashPassword } = require('./hashPassword.cjs');
 
 const U = (id) => `https://images.unsplash.com/photo-${id}?w=800&h=600&fit=crop&auto=format`;
 
+const SENHA_DE_DESENVOLVIMENTO = 'origem2026';
+
+/**
+ * Senha com que o admin nasce num banco vazio.
+ *
+ * A senha de desenvolvimento está no README, ou seja, é pública. Em produção,
+ * ou em qualquer banco remoto (Turso), o seed para com um erro em vez de criar
+ * um admin em que qualquer pessoa consegue entrar.
+ *
+ * @param {NodeJS.ProcessEnv} env
+ * @returns {string}
+ */
+function senhaInicialDoAdmin(env = process.env) {
+  const senha = env.SEED_ADMIN_PASSWORD;
+  const exigeSenhaPropria = env.NODE_ENV === 'production' || Boolean(env.TURSO_DATABASE_URL);
+
+  if (exigeSenhaPropria && (!senha || !senha.trim() || senha === SENHA_DE_DESENVOLVIMENTO)) {
+    throw new Error(
+      'Defina SEED_ADMIN_PASSWORD com uma senha própria para criar o admin em produção (ver docs/deploy.md).'
+    );
+  }
+
+  return senha || SENHA_DE_DESENVOLVIMENTO;
+}
+
 async function seed() {
   await ensureSchema();
   const db = getClient();
@@ -33,11 +58,7 @@ async function seed() {
   if (userCount === 0) {
     console.log('[Seed] Inserindo usuário admin...');
 
-    // A senha padrão está escrita no README — ou seja, é pública, ainda mais
-    // se o repositório for. Serve para desenvolvimento. Em produção, defina
-    // SEED_ADMIN_PASSWORD para o banco nascer com uma senha que só a equipe
-    // conhece, em vez de depender de alguém lembrar de trocar depois.
-    const senhaInicial = process.env.SEED_ADMIN_PASSWORD || 'origem2026';
+    const senhaInicial = senhaInicialDoAdmin();
     const senhaVeioDoAmbiente = Boolean(process.env.SEED_ADMIN_PASSWORD);
 
     await db.execute({
@@ -219,3 +240,4 @@ if (require.main === module) {
 }
 
 module.exports = seed;
+module.exports.senhaInicialDoAdmin = senhaInicialDoAdmin;

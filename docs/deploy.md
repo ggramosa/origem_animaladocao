@@ -30,7 +30,7 @@ O schema é aplicado pela própria aplicação na primeira requisição (`ensure
 | `CORS_ORIGIN` | o domínio final do site (ex.: `https://origemanimal.vercel.app`) |
 | `NODE_ENV` | `production` — é o que impede os gatos de exemplo de entrarem no banco real |
 | `SEED_SAMPLE_CATS` | opcional. `true` insere os 6 gatos de exemplo mesmo em produção (demonstração) |
-| `SEED_ADMIN_PASSWORD` | senha do admin criado no primeiro acesso. Sem ela, vale a senha pública do README |
+| `SEED_ADMIN_PASSWORD` | **obrigatória**. Senha do admin criado no primeiro acesso. Sem ela (ou com a senha pública do README), a API responde com erro e nenhum admin é criado |
 
 ## 3. Deploy
 
@@ -53,7 +53,7 @@ Se aparecer um erro persistente que não reproduz localmente, o primeiro lugar p
 
 ## Trocando a senha do admin
 
-Pelo painel: entre em `/painel` e use o botão **"Trocar senha"**. Pede a senha atual, a nova (mínimo 8 caracteres) e a confirmação. Vale para desenvolvimento e para produção, e é o caminho normal — a senha do seed está escrita neste README, portanto é pública, e precisa ser trocada assim que a equipe tiver acesso.
+Pelo painel: entre em `/painel` e use o botão **"Trocar senha"**. Pede a senha atual, a nova (mínimo 8 caracteres) e a confirmação. Vale para desenvolvimento e para produção, e é o caminho normal — em produção, a senha inicial é a de `SEED_ADMIN_PASSWORD`. Se o banco foi criado antes de ela ser obrigatória, pode ainda estar com a senha pública do README: troque.
 
 Quem já estiver logado em outro dispositivo continua logado até o token expirar: o JWT carrega id, e-mail e papel, não a senha.
 

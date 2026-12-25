@@ -41,7 +41,7 @@ npm run dev:all                        # site em localhost:5173 e API em localho
 O painel fica em `/entrar`. No banco de exemplo, o login é `admin@origemanimal.org` com a senha `origem2026`, que só serve para desenvolvimento.
 
 ```bash
-npm run test:backend   # 21 testes: login, cadastro de gatos, filtros, validação e rotas protegidas
+npm run test:backend   # 28 testes: login, senha inicial, cadastro de gatos, filtros, validação e rotas protegidas
 npm run build
 ```
 
